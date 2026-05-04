@@ -13,7 +13,6 @@ const SECRET = "coderSecret";
 
 export const initializePassport = () => {
 
-  // 🟢 REGISTER
   passport.use("register", new LocalStrategy(
     {
       passReqToCallback: true,
@@ -43,7 +42,6 @@ export const initializePassport = () => {
     }
   ));
 
-  // 🔵 LOGIN
   passport.use("login", new LocalStrategy(
     {
       usernameField: "email"
@@ -66,7 +64,6 @@ export const initializePassport = () => {
     }
   ));
 
-  // 🟣 JWT
   passport.use("jwt", new JwtStrategy(
     {
       jwtFromRequest: ExtractJwt.fromExtractors([

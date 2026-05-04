@@ -4,7 +4,6 @@ import { generateToken } from "../utils/jwt.js";
 
 const router = Router();
 
-// 🟢 REGISTER
 router.post(
   "/register",
   passport.authenticate("register", { session: false }),
@@ -13,7 +12,6 @@ router.post(
   }
 );
 
-// 🔵 LOGIN
 router.post(
   "/login",
   passport.authenticate("login", { session: false }),
