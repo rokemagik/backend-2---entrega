@@ -2,14 +2,14 @@ import passport from "passport";
 import local from "passport-local";
 import jwt from "passport-jwt";
 
-import { UserModel } from "../models/User.js";
+import { UserModel } from "../dao/models/User.js";
 import { createHash, isValidPassword } from "../utils/hash.js";
 
 const LocalStrategy = local.Strategy;
 const JwtStrategy = jwt.Strategy;
 const ExtractJwt = jwt.ExtractJwt;
 
-const SECRET = "coderSecret";
+const SECRET = process.env.JWT_SECRET;
 
 export const initializePassport = () => {
 

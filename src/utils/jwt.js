@@ -1,13 +1,11 @@
 import jwt from "jsonwebtoken";
 
-const SECRET = "coderSecret";
+const SECRET = process.env.JWT_SECRET;
 
 export const generateToken = (user) => {
-  const payload = {
-    _id: user._id,
-    email: user.email,
-    role: user.role
-  };
-
-  return jwt.sign({ user: payload }, SECRET, { expiresIn: "1h" });
+  return jwt.sign(
+    { user },
+    SECRET,
+    { expiresIn: "1h" }
+  );
 };
